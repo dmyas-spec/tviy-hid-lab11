@@ -895,10 +895,7 @@
               <div
                 class="aspect-[4/3] overflow-hidden rounded-panel border border-sage bg-sage"
               >
-                <div id="weather-placeholder" class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-                  <p>Інтерактивний прогноз завантажується зі стороннього сервісу Windy за запитом.</p>
-                  <button type="button" id="weather-load" class="min-h-12 rounded-control bg-brand px-5 py-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Завантажити інтерактивний прогноз</button>
-                </div>
+                <iframe id="weather-frame" class="h-full w-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Windy: прогноз погоди у Львові" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km%2Fh&zoom=8&overlay=wind&product=ecmwf&level=surface&lat=49.8413&lon=24.0316&detailLat=49.8413&detailLon=24.0316&marker=true&detail=true"></iframe>
               </div>
               <a
                 class="mt-3 inline-flex min-h-12 items-center text-sm font-semibold text-brand underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
@@ -912,19 +909,24 @@
           </div>
         </div>
       </section>
-    <section class="container py-16" id="calculator" aria-labelledby="calc-title" data-calculator>
-<h2 id="calc-title">Скільки коштуватиме ваш ігровий вечір?</h2>
-<p>Навчальний калькулятор: ціни демонстраційні. Замовлення не надсилається.</p>
-<form novalidate>
-<label>Кількість ігор (1–20)<input name="quantity" type="number" min="1" max="20" step="1" value="2" required aria-describedby="calc-error"></label>
+    <section class="calculator-section" id="calculator" aria-labelledby="calc-title" data-calculator>
+<div class="calculator-shell">
+<header class="calculator-heading"><p class="calculator-eyebrow">СПЛАНУЙ СВІЙ ІГРОВИЙ ВЕЧІР</p>
+<h2 id="calc-title">Твій набір. Твоя компанія.</h2>
+<p>Обери ігри та додаткові опції — вартість оновиться одразу.</p></header>
+<form class="calculator-card" novalidate>
+<div class="calculator-fields">
+<label>Кількість ігор<input name="quantity" type="number" min="1" max="20" step="1" value="2" required aria-describedby="quantity-help calc-error"><span class="field-hint" id="quantity-help">Від 1 до 20 ігор у наборі</span></label>
 <label>Категорія<select name="category"><option value="family">Сімейні — 600 грн</option><option value="party">Для компанії — 450 грн</option><option value="strategy">Стратегії — 1200 грн</option></select></label>
-<label><input name="gift" type="checkbox">Подарункове пакування (+80 грн за гру)</label>
-<label>Доставка<select name="delivery"><option value="pickup">Самовивіз — безкоштовно</option><option value="courier">Кур'єр — 120 грн, від 2000 грн безкоштовно</option></select></label>
+<label>Спосіб доставки<select name="delivery"><option value="pickup">Самовивіз — безкоштовно</option><option value="courier">Кур’єр — 120 грн</option></select><span class="field-hint">Від 2000 грн за ігри — доставка безкоштовна</span></label>
+<label class="calculator-gift"><input name="gift" type="checkbox"><span>Подарункове пакування<small>+80 грн за кожну гру</small></span></label>
+</div>
 <p data-error id="calc-error" role="alert"></p>
-<p data-breakdown></p><p>Разом: <output aria-live="polite" aria-atomic="true">—</output></p>
-<button type="submit" class="button bg-brand text-white rounded-control px-5 py-3">Підтвердити розрахунок</button>
-<button type="reset" class="button rounded-control px-5 py-3">Скинути</button>
-<p data-status role="status"></p></form></section>
+<div class="calculator-summary"><div><p class="calculator-total-label">Вартість набору</p><output aria-live="polite" aria-atomic="true">—</output></div><p data-breakdown></p></div>
+<div class="calculator-actions"><button type="submit">Підтвердити розрахунок <span aria-hidden="true">→</span></button><button type="reset">Скинути</button></div>
+<p data-status role="status"></p>
+<p class="calculator-note">Навчальний розрахунок. Ціни демонстраційні, замовлення не надсилається.</p>
+</form></div></section>
 </main>
     <footer class="bg-ink py-12 text-white">
       <div
@@ -977,7 +979,7 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
     <script src="js/media.js"></script>
-    <script src="js/weather-loader.js"></script>
+
   <script type="module" src="js/calculator.js"></script>
 </body>
 </html>
